@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tool Agent</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'agent_app/style.css' %}">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <div class="hero">
+                <h1>Multi-Tool Agent</h1>
+                <p>Type a query and let the agent decide if it should calculate, get weather, search the web, or read a file from the workspace.</p>
+            </div>
+        </header>
+
+        <form method="post">{% csrf_token %}
+            <textarea name="query" placeholder="Ask something like:\ncalculate 12 / 4\nweather in Tokyo\nsearch latest AI news\nread multi_tool_agent.py">{{ query }}</textarea>
+            <button type="submit">Run query</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <div class="output">{{ result }}</div>
+        {% endif %}
+
+        <div class="sample-list">
+            <strong>Example queries</strong>
+            <ul>
+                <li>calculate 2+2</li>
+                <li>weather in New York</li>
+                <li>search Django tutorial</li>
+                <li>read multi_tool_agent.py</li>
+            </ul>
+        </div>
+
+        <div class="footer">Powered by the Python multi-tool agent and optional Langsmith tracing.</div>
+    </div>
+</body>
+</html>
